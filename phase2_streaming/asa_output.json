@@ -1,0 +1,15 @@
+{"window_end":"2026-12-31T13:48:20.0000000Z","category":"Tablets","EventVolume":21,"AvgMetricValue":-0.7857142857142857,"MaxLatencyMs":467.0}
+{"window_end":"2026-12-31T13:48:20.0000000Z","category":"Smartphones","EventVolume":17,"AvgMetricValue":-0.7352941176470589,"MaxLatencyMs":459.0}
+{"window_end":"2026-12-31T13:48:20.0000000Z","category":"Smart Watches","EventVolume":28,"AvgMetricValue":-0.7857142857142857,"MaxLatencyMs":497.0}
+{"window_end":"2026-12-31T13:48:20.0000000Z","category":"Laptops","EventVolume":19,"AvgMetricValue":-0.6578947368421053,"MaxLatencyMs":492.0}
+{"window_end":"2026-12-31T13:48:20.0000000Z","category":"Headphones","EventVolume":15,"AvgMetricValue":-0.7,"MaxLatencyMs":491.0}
+{"window_end":"2026-12-31T13:48:30.0000000Z","category":"Tablets","EventVolume":15,"AvgMetricValue":0.7666666666666667,"MaxLatencyMs":480.0}
+{"window_end":"2026-12-31T13:48:30.0000000Z","category":"Smartphones","EventVolume":31,"AvgMetricValue":0.7903225806451613,"MaxLatencyMs":487.0}
+{"window_end":"2026-12-31T13:48:30.0000000Z","category":"Smart Watches","EventVolume":22,"AvgMetricValue":0.7272727272727273,"MaxLatencyMs":493.0}
+{"window_end":"2026-12-31T13:48:30.0000000Z","category":"Laptops","EventVolume":14,"AvgMetricValue":0.7857142857142857,"MaxLatencyMs":498.0}
+{"window_end":"2026-12-31T13:48:30.0000000Z","category":"Headphones","EventVolume":18,"AvgMetricValue":0.75,"MaxLatencyMs":485.0}
+{"window_end":"2026-12-31T13:48:40.0000000Z","category":"Tablets","EventVolume":17,"AvgMetricValue":0.20588235294117646,"MaxLatencyMs":471.0}
+{"window_end":"2026-12-31T13:48:40.0000000Z","category":"Smartphones","EventVolume":23,"AvgMetricValue":-0.06521739130434782,"MaxLatencyMs":494.0}
+{"window_end":"2026-12-31T13:48:40.0000000Z","category":"Smart Watches","EventVolume":18,"AvgMetricValue":0.1111111111111111,"MaxLatencyMs":478.0}
+{"window_end":"2026-12-31T13:48:40.0000000Z","category":"Laptops","EventVolume":24,"AvgMetricValue":-0.020833333333333332,"MaxLatencyMs":476.0}
+{"window_end":"2026-12-31T13:48:40.0000000Z","category":"Headphones","EventVolume":18,"AvgMetricValue":-0.2222222222222222,"MaxLatencyMs":493.0}
