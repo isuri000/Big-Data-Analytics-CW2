@@ -1,0 +1,40 @@
+TRACK ODD: Simulated shopping events
+Source records: 9000
+Seed: 2087731
+Replay start: 2026-12-31T17:17:45.267850+00:00
+Events sent: 10
+Events sent: 20
+Events sent: 30
+Events sent: 40
+Events sent: 50
+Events sent: 60
+Events sent: 70
+Events sent: 80
+Events sent: 90
+Events sent: 100
+Events sent: 110
+Events sent: 120
+Events sent: 130
+Events sent: 140
+Events sent: 150
+Events sent: 160
+Events sent: 170
+Events sent: 180
+Events sent: 190
+Events sent: 200
+Events sent: 210
+Events sent: 220
+Events sent: 230
+Events sent: 240
+Events sent: 250
+Events sent: 260
+Events sent: 270
+Events sent: 280
+Events sent: 290
+Events sent: 300
+===== PRODUCER RESULTS =====
+Events sent: 300
+Unconfirmed sends: 0
+Duration: 30.0 seconds
+Rate: 10.0 events/sec
+PASS
