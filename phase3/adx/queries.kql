@@ -4,19 +4,23 @@ ElectronicsSilver
 
 // Query 2: Category aggregation
 ElectronicsSilver
-| summarize
-    P95Price = percentile(primary_metric, 95),
+| where isnotnull(primary_metric) and isnotnull(secondary_metric)
+| summarize P95Price = percentile(primary_metric, 95),
     AvgSatisfaction = avg(secondary_metric)
     by category
+| project category,
+    P95Price_USD = round(P95Price, 2),
+    AvgSatisfaction_1_to_5 = round(AvgSatisfaction, 2)
 
 // Query 3: Text search
 ElectronicsSilver
-| where product_id has "Samsung"
-    or product_id has "Apple"
+| where summary_context has_any ("Samsung", "Apple")
+| project product_id, category, summary_context
+| take 20
 
 // Query 4: Daily event volume
 ElectronicsSilver
 | summarize EventVolume = count()
-    by bin(timestamp, 1d)
-| order by timestamp asc
+    by bin(event_timestamp, 1d), category
+| order by event_timestamp asc
 | render timechart
