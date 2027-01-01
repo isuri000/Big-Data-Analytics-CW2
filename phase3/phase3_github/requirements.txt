@@ -1,5 +1,0 @@
-deltalake
-pyarrow
-azure-cosmos
-pandas
-streamlit
