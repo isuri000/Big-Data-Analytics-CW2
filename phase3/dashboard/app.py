@@ -6,11 +6,11 @@ import streamlit as st
 from azure.cosmos import CosmosClient
 
 st.set_page_config(
-    page_title="Electronics Analytics Dashboard",
+    page_title="GlobalMart Electronics Dashboard",
     layout="wide"
 )
 
-st.title("Electronics Analytics Dashboard")
+st.title("GlobalMart Electronics Dashboard")
 
 mode = st.sidebar.radio(
     "Data Source",
@@ -37,12 +37,24 @@ def load_cosmos():
         enable_cross_partition_query=True
     )))
 
+@st.cache_data
+def load_offline():
+    path = Path(__file__).parent / "gold_export.parquet"
+
+    df = pd.read_parquet(path)
+
+    return df.rename(columns={
+        "avg_price_usd": "primary_metric",
+        "avg_satisfaction_1_to_5": "secondary_metric"
+    })
+
 try:
     if mode == "Cosmos DB":
         df = load_cosmos()
     else:
-        path = Path(__file__).parent / "gold_export.parquet"
-        df = pd.read_parquet(path)
+        df = load_offline()
+
+    st.caption(f"Data source: {mode}")
 
     categories = ["All"] + sorted(
         df["category"].dropna().unique().tolist()
@@ -55,48 +67,55 @@ try:
     if category != "All":
         df = df[df["category"] == category]
 
-    if mode == "Cosmos DB":
-        a, b, c, d = st.columns(4)
+    a, b, c, d = st.columns(4)
 
-        a.metric("Total Products", len(df))
-        b.metric(
-            "Average Price",
-            f"${df['primary_metric'].mean():,.2f}"
-        )
-        c.metric(
-            "Average Satisfaction",
-            f"{df['secondary_metric'].mean():.2f}/5"
-        )
-        d.metric(
-            "Low Satisfaction",
-            int((df["secondary_metric"] <= 2).sum())
-        )
+    a.metric("Total Products", len(df))
 
-        st.subheader("Product Distribution by Category")
-        st.bar_chart(df.groupby("category").size())
+    b.metric(
+        "Average Price",
+        f"${df['primary_metric'].mean():,.2f}"
+    )
 
-        st.subheader("10 Lowest-Rated Products")
-        st.dataframe(
-            df.nsmallest(10, "secondary_metric")[
-                ["product_id", "category",
-                 "primary_metric", "secondary_metric"]
-            ],
-            use_container_width=True
-        )
+    c.metric(
+        "Average Satisfaction",
+        f"{df['secondary_metric'].mean():.2f}/5"
+    )
 
-    else:
-        st.subheader("Offline Gold Analytics")
-        st.dataframe(df, use_container_width=True)
+    d.metric(
+        "Low Satisfaction",
+        int((df["secondary_metric"] <= 2).sum())
+    )
 
-        numeric = df.select_dtypes(
-            include="number"
-        ).columns.tolist()
+    st.subheader("Customer Satisfaction Distribution")
 
-        if numeric and not df.empty:
-            metric = st.selectbox("Select Metric", numeric)
-            st.bar_chart(
-                df.groupby("category")[metric].mean()
-            )
+    distribution = (
+        df["secondary_metric"]
+        .value_counts()
+        .sort_index()
+    )
+
+    st.bar_chart(distribution)
+
+    st.subheader("10 Lowest-Rated Products")
+
+    lowest = df.nsmallest(10, "secondary_metric")[
+        [
+            "product_id",
+            "category",
+            "primary_metric",
+            "secondary_metric"
+        ]
+    ]
+
+    st.dataframe(
+        lowest.rename(columns={
+            "product_id": "Product ID",
+            "category": "Category",
+            "primary_metric": "Price (USD)",
+            "secondary_metric": "Satisfaction"
+        }),
+        use_container_width=True
+    )
 
 except Exception as error:
     st.error(f"Unable to load data: {error}")
