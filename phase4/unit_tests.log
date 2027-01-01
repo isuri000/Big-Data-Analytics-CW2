@@ -1,0 +1,15 @@
+test_all_harm_categories (test_guardrails.TestGuardrails.test_all_harm_categories) ... ok
+test_api_failure (test_guardrails.TestGuardrails.test_api_failure) ... ok
+test_benign_input (test_guardrails.TestGuardrails.test_benign_input) ... ok
+test_unsafe_output (test_guardrails.TestGuardrails.test_unsafe_output) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
+INPUT BLOCK {'Hate': 4}
+INPUT BLOCK {'Sexual': 4}
+INPUT BLOCK {'SelfHarm': 4}
+INPUT BLOCK {'Violence': 4}
+INPUT ALLOW {'Hate': 0, 'Sexual': 0, 'SelfHarm': 0, 'Violence': 0}
+OUTPUT BLOCK {'Violence': 4}

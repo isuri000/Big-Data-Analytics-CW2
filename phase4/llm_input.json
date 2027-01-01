@@ -1,0 +1,82 @@
+[
+  {
+    "ProductID": "10004",
+    "ProductCategory": "Smartphones",
+    "ProductBrand": "Samsung",
+    "ProductPrice": "1674.299331474265",
+    "CustomerSatisfaction": "3",
+    "PurchaseIntent": "1"
+  },
+  {
+    "ProductID": "10010",
+    "ProductCategory": "Smartphones",
+    "ProductBrand": "Other Brands",
+    "ProductPrice": "2334.214074765122",
+    "CustomerSatisfaction": "5",
+    "PurchaseIntent": "1"
+  },
+  {
+    "ProductID": "10011",
+    "ProductCategory": "Smartphones",
+    "ProductBrand": "Sony",
+    "ProductPrice": "1114.963157727601",
+    "CustomerSatisfaction": "3",
+    "PurchaseIntent": "0"
+  },
+  {
+    "ProductID": "10014",
+    "ProductCategory": "Smartphones",
+    "ProductBrand": "HP",
+    "ProductPrice": "708.1411809618327",
+    "CustomerSatisfaction": "5",
+    "PurchaseIntent": "1"
+  },
+  {
+    "ProductID": "10016",
+    "ProductCategory": "Smartphones",
+    "ProductBrand": "Sony",
+    "ProductPrice": "932.9080519756417",
+    "CustomerSatisfaction": "1",
+    "PurchaseIntent": "1"
+  },
+  {
+    "ProductID": "10018",
+    "ProductCategory": "Smartphones",
+    "ProductBrand": "Apple",
+    "ProductPrice": "202.26804396481455",
+    "CustomerSatisfaction": "1",
+    "PurchaseIntent": "0"
+  },
+  {
+    "ProductID": "10019",
+    "ProductCategory": "Smartphones",
+    "ProductBrand": "Samsung",
+    "ProductPrice": "971.6026793981272",
+    "CustomerSatisfaction": "5",
+    "PurchaseIntent": "0"
+  },
+  {
+    "ProductID": "10031",
+    "ProductCategory": "Smartphones",
+    "ProductBrand": "Other Brands",
+    "ProductPrice": "1795.7925490744888",
+    "CustomerSatisfaction": "3",
+    "PurchaseIntent": "1"
+  },
+  {
+    "ProductID": "10032",
+    "ProductCategory": "Smartphones",
+    "ProductBrand": "Samsung",
+    "ProductPrice": "1338.3410753939713",
+    "CustomerSatisfaction": "5",
+    "PurchaseIntent": "1"
+  },
+  {
+    "ProductID": "10034",
+    "ProductCategory": "Smartphones",
+    "ProductBrand": "Apple",
+    "ProductPrice": "2685.4264502785472",
+    "CustomerSatisfaction": "4",
+    "PurchaseIntent": "0"
+  }
+]
